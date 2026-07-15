@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Marca NurseConnect — paleta "Clinical Precision": azules/cyan más vivos.
+     El login (.force-light) conserva la paleta teal original de marca. */
+  --brand-teal: #0d5c63;
+  --brand-blue: #0077b6;
+  --brand-cyan: #00b4d8;
+  --brand-mint: #00b4d8;
+  --brand-slate: #587584;
+  --brand-neutral: #eef4f7;
+  --brand-amber: #ee792b;
+
+  --background: #f4f8fb;
+  --foreground: #16252a;
+  --card: #ffffff;
+  --card-foreground: #16252a;
+  --popover: #ffffff;
+  --popover-foreground: #16252a;
+  --primary: var(--brand-amber);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-neutral);
+  --secondary-foreground: #16252a;
+  --muted: var(--brand-neutral);
+  --muted-foreground: var(--brand-slate);
+  --accent: #fdede3;
+  --accent-foreground: var(--brand-amber);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dce8ee;
+  --input: #dce8ee;
+  --ring: var(--brand-amber);
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--brand-cyan);
+  --chart-3: #455a64;
+  --chart-4: #17c9dd;
+  --chart-5: var(--brand-teal);
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #16252a;
+  --sidebar-primary: var(--brand-amber);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fdede3;
+  --sidebar-accent-foreground: var(--brand-amber);
+  --sidebar-border: #dce8ee;
+  --sidebar-ring: var(--brand-amber);
+}
+
+.dark {
+  --brand-teal: #0d5c63;
+  /* #0077b6 (el azul de "Nurse" en el logo) se calibró para fondo blanco —
+     contra el azul noche se ve apagado/gris mientras "Connect" en ámbar sí
+     brilla. Solo en oscuro, un azul más claro/saturado para que ambas
+     mitades del wordmark tengan el mismo peso visual. */
+  --brand-blue: #4fc3f7;
+  --brand-cyan: #00b4d8;
+  --brand-mint: #17c9dd;
+  --brand-slate: #8fa9b3;
+  --brand-neutral: #f4f7f6;
+  --brand-navy: #0b1330;
+  --brand-amber: #f69351;
+
+  /* Escala completa del naranja de marca (Tailwind "Tango"), generada desde
+     el hex real del logo (#ee792b = 500) — fuente de verdad para futuros
+     charts/estados que necesiten más de un tono de acento. */
+  --brand-amber-50: #fef7ee;
+  --brand-amber-100: #fdecd7;
+  --brand-amber-200: #fad6ae;
+  --brand-amber-300: #f6b97b;
+  --brand-amber-400: #f19146;
+  --brand-amber-500: #ee792b;
+  --brand-amber-600: #df5a17;
+  --brand-amber-700: #b94315;
+  --brand-amber-800: #933619;
+  --brand-amber-900: #772f17;
+  --brand-amber-950: #40150a;
+
+  /* Azul noche real (~227°), no teal/verdoso como antes (~199°) — jerarquía
+     por profundidad: cada superficie un escalón más clara que la anterior. */
+  --background: #0a0e1c;
+  --foreground: #eef2f9;
+  --card: #111a30;
+  --card-foreground: #eef2f9;
+  --popover: #16213c;
+  --popover-foreground: #eef2f9;
+  --primary: var(--brand-amber);
+  --primary-foreground: #451a03;
+  --secondary: #131c33;
+  --secondary-foreground: #eef2f9;
+  --muted: #131c33;
+  --muted-foreground: #94a3c0;
+  --accent: #2a2013;
+  --accent-foreground: var(--brand-amber);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.92 0.04 250 / 14%);
+  --input: oklch(0.92 0.04 250 / 18%);
+  --ring: var(--brand-amber);
+  --chart-1: var(--brand-mint);
+  --chart-2: var(--brand-slate);
+  --chart-3: oklch(0.556 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: #080c18;
+  --sidebar-foreground: #eef2f9;
+  --sidebar-primary: var(--brand-amber);
+  --sidebar-primary-foreground: #451a03;
+  --sidebar-accent: #2a2013;
+  --sidebar-accent-foreground: var(--brand-amber);
+  --sidebar-border: oklch(0.92 0.04 250 / 14%);
+  --sidebar-ring: var(--brand-amber);
+}
+
+/* Glassmorphism: fondo azul noche con resplandores de color + paneles translúcidos con desenfoque */
+.dark body {
+  background-image:
+    radial-gradient(circle at 12% 8%, color-mix(in oklch, var(--brand-mint) 20%, transparent), transparent 55%),
+    radial-gradient(circle at 88% 92%, color-mix(in oklch, var(--brand-teal) 34%, transparent), transparent 55%),
+    radial-gradient(circle at 90% 10%, color-mix(in oklch, var(--brand-mint) 12%, transparent), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Paneles más sólidos (85%): con 55% el card se fundía con el fondo y no
+   había jerarquía entre superficie y lienzo. El blur queda como acabado. */
+.dark [data-slot="card"],
+.dark [data-slot="sidebar"] {
+  background-color: color-mix(in oklch, var(--card) 85%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: color-mix(in oklch, var(--brand-cyan) 22%, transparent);
+}
+
+/* Modales: casi opacos — con 55% se transparentaba el contenido de atrás y
+   los formularios se volvían ilegibles. */
+.dark [data-slot="dialog-content"],
+.dark [data-slot="alert-dialog-content"] {
+  background-color: color-mix(in oklch, var(--popover) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: oklch(1 0 0 / 10%);
+}
+
+.dark [data-slot="sidebar"] {
+  background-color: color-mix(in oklch, var(--sidebar) 88%, transparent);
+}
+
+/* Popups pequeños e interactivos: casi opacos para que el texto siempre se lea,
+   con un desenfoque leve solo como acabado en el borde.
+   Nota: tooltip-content queda fuera a propósito — ese componente ya invierte
+   bg-foreground/text-background para verse bien en ambos temas por su cuenta;
+   forzarle el fondo navy de --popover dejaba texto oscuro sobre fondo oscuro
+   en modo oscuro. */
+.dark [data-slot="popover-content"],
+.dark [data-slot="dropdown-menu-content"],
+.dark [data-slot="select-content"] {
+  background-color: color-mix(in oklch, var(--popover) 96%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: oklch(1 0 0 / 10%);
+}
+
+/* Modo claro: inputs, textareas y selects en blanco para resaltar sobre el
+   lienzo gris (#f4f8fb). El modo oscuro los pisa más abajo. */
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select-trigger"] {
+  background-color: var(--card);
+}
+
+/* Inputs y selects cerrados: fondo navy sólido en vez del overlay translúcido
+   por defecto (que sobre un fondo ya oscuro se veía casi negro). */
+.dark [data-slot="input"],
+.dark [data-slot="textarea"],
+.dark [data-slot="select-trigger"] {
+  background-color: var(--secondary);
+  border-color: oklch(1 0 0 / 12%);
+}
+
+.dark [data-slot="select-trigger"]:hover {
+  background-color: color-mix(in oklch, var(--secondary) 80%, white 8%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Scroll funcional pero sin barra visible (ej. panel de la campanita). */
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fuerza apariencia clara sin importar el tema global (usado en /login) */
+.force-light {
+  color-scheme: light;
+  --brand-teal: #0d5c63;
+  --brand-blue: #0077b6;
+  --brand-cyan: #00b4d8;
+  --brand-mint: #00b4d8;
+  --brand-slate: #587584;
+  --brand-neutral: #eef4f7;
+  --brand-amber: #ee792b;
+
+  --background: oklch(1 0 0);
+  --foreground: #16252a;
+  --card: #ffffff;
+  --card-foreground: #16252a;
+  --popover: #ffffff;
+  --popover-foreground: #16252a;
+  --primary: var(--brand-amber);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-neutral);
+  --secondary-foreground: #16252a;
+  --muted: var(--brand-neutral);
+  --muted-foreground: var(--brand-slate);
+  --accent: #fdede3;
+  --accent-foreground: var(--brand-amber);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dce8ee;
+  --input: #dce8ee;
+  --ring: var(--brand-amber);
+}
+@keyframes latido {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.08);
+  }
+  35% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+@keyframes onda {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* HTML enriquecido del CMS (editor y vistas previas) */
+.prose-cms h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-block: 0.5em 0.25em;
+}
+.prose-cms h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-block: 0.5em 0.25em;
+}
+.prose-cms p {
+  margin-block: 0.35em;
+}
+.prose-cms ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  margin-block: 0.35em;
+}
+.prose-cms ol {
+  list-style: decimal;
+  padding-inline-start: 1.25rem;
+  margin-block: 0.35em;
+}
+.prose-cms a {
+  color: var(--primary);
+  text-decoration: underline;
+}
