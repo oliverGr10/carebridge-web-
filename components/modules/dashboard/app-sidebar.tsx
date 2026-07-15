@@ -1,9 +1,8 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-
-import { BrandMark } from "@/components/shared/brand-mark"
 
 import {
   Sidebar,
@@ -33,11 +32,24 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
 
-      <SidebarHeader className="h-14 shrink-0 items-start justify-center border-b border-border bg-card px-4 py-0 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-0">
-        <BrandMark className="group-data-[collapsible=icon]:hidden" />
-        <BrandMark
-          variant="icon"
-          className="hidden group-data-[collapsible=icon]:flex"
+      {/* El logo ICN es blanco puro — necesita un fondo con color propio en
+          los dos temas (cian en claro, azul-noche en oscuro) para no
+          volverse invisible. */}
+      <SidebarHeader className="h-14 shrink-0 items-start justify-center border-b border-border bg-[#00b4d8] px-4 py-0 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-0 dark:bg-[#0b1330]">
+        <Image
+          src="/brand/icn-logo.png"
+          alt="ICN"
+          width={109}
+          height={36}
+          className="h-6 w-auto group-data-[collapsible=icon]:hidden"
+        />
+        {/* En modo colapsado el wordmark no cabe: se muestra solo el ícono. */}
+        <Image
+          src="/brand/icn-icon.png"
+          alt="ICN"
+          width={64}
+          height={72}
+          className="hidden h-6 w-auto group-data-[collapsible=icon]:block"
         />
       </SidebarHeader>
       <SidebarContent className="gap-3 px-1">

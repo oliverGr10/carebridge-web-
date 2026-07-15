@@ -16,7 +16,7 @@ function HeartWave({ delay }: { delay?: string }) {
       <path
         d={HEART_PATH}
         fill="none"
-        stroke="var(--brand-amber)"
+        stroke="var(--brand-cyan)"
         strokeWidth={0.6}
       />
     </svg>
@@ -45,7 +45,7 @@ export function PageTransitionLoader({ className }: { className?: string }) {
           viewBox="0 0 24 24"
           className="relative size-11 origin-center [animation:latido_1.6s_ease-in-out_infinite]"
         >
-          <path d={HEART_PATH} fill="var(--brand-amber)" />
+          <path d={HEART_PATH} fill="var(--brand-cyan)" />
         </svg>
       </div>
       <p className="text-sm text-muted-foreground">{message}</p>

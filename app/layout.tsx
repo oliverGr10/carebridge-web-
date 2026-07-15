@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NurseConnect",
-  description: "Panel administrativo NurseConnect",
+  title: "ICN Backoffice",
+  description: "Panel administrativo ICN",
 };
 
 export default function RootLayout({
